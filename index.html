@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX LEXUS TUNING｜Lexus 改裝用品專門店</title>
+<meta name="description" content="Lexus IS、ES、NX、RX、LC 專用改裝用品：鍛造鋁圈、碳纖維空力套件、煞車、避震、排氣與進氣系統。學校作業展示網站，非真實銷售。">
+<style>
+:root{--bg:#0b0d10;--panel:#14181d;--panel2:#1b2027;--line:#2a3038;--text:#f4f5f6;--muted:#a7adb6;--gold:#c8a45d;--gold2:#e6c98a;--red:#d33a2c;--green:#35c759}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.topbar{background:var(--gold);color:#171207;text-align:center;font-size:13px;font-weight:700;letter-spacing:.06em;padding:7px 12px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:72px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.14em;white-space:nowrap}.logo span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--muted);font-weight:600}
+.menu{display:flex;gap:26px;font-size:15px;color:#d8dce1}.menu a:hover{color:var(--gold2)}
+.nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.search{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text);width:190px;outline:none}
+.cart-btn{background:var(--gold);color:#171207;border:0;border-radius:999px;padding:10px 18px;font-weight:800}
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.94) 0%,rgba(5,6,8,.72) 46%,rgba(5,6,8,.12) 78%),url('https://media-cloud-hooniverse.s3.us-west-2.amazonaws.com/wp-content/uploads/2021/02/04123608/lexus-is-500-sport-performance.jpg') center/cover}
+.hero-inner{position:relative;padding:90px 0;width:100%}
+.eyebrow{color:var(--gold2);letter-spacing:.38em;font-size:12px;font-weight:800}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.08;margin:16px 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:560px;color:#d5d9de;font-size:18px}
+.cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:999px;padding:14px 28px;font-weight:800;border:1px solid var(--gold)}
+.btn.primary{background:var(--gold);color:#171207}.btn.ghost{background:rgba(0,0,0,.35);color:#fff}
+.stats{display:flex;gap:44px;margin-top:54px;flex-wrap:wrap}
+.stats b{font-size:28px;color:var(--gold2);display:block;line-height:1.1}.stats span{color:var(--muted);font-size:13px}
+section{padding:78px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.2}.sec-head p{color:var(--muted);max-width:520px}
+.models{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.model{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 12px;text-align:center;transition:.2s}
+.model:hover,.model.active{border-color:var(--gold);transform:translateY(-3px)}
+.model b{font-size:26px;letter-spacing:.08em}.model span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:var(--panel2);color:#dde1e6;border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:700}
+.chip.active{background:var(--gold);color:#171207;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#4a4232;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card .img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.card:hover img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.badge.gold{background:var(--gold);color:#171207}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.cat{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.14em}
+.card h3{font-size:18px;line-height:1.4}
+.fit{color:var(--muted);font-size:13px}.stars{color:var(--gold);font-size:14px}.stars span{color:var(--muted)}
+.price-row{margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.price{font-size:23px;font-weight:900;color:var(--gold2)} .old{color:#7d848e;text-decoration:line-through;font-size:14px}
+.stock{font-size:12px;color:var(--green);font-weight:700}
+.add{margin-top:12px;width:100%;background:var(--gold);color:#171207;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:15px}
+.add:hover{background:var(--gold2)}
+.bundle{background:linear-gradient(120deg,#191410,#14181d 55%);border:1px solid #4a3d24;border-radius:24px;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:34px;align-items:center}
+.bundle h2{margin-bottom:12px}.bundle p{color:var(--muted)}
+.bundle-price{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:18px;padding:26px}
+.bundle-price .price{font-size:36px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.service .icon{font-size:30px;margin-bottom:12px}.service p{color:var(--muted);font-size:14px;margin-top:6px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.review p{color:#d8dce1;margin:10px 0 16px}.review small{color:var(--muted)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-top:8px}
+.newsletter{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:52px 24px}
+.newsletter form{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.newsletter input{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:13px 20px;color:#fff;width:min(360px,90vw);outline:none}
+footer{border-top:1px solid var(--line);padding:54px 0 34px;color:var(--muted);font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:34px}
+footer h4{color:#fff;margin-bottom:12px}footer li{list-style:none;margin:7px 0}
+.disclaimer{border:1px dashed #554a33;background:#171410;color:#d8c9a3;border-radius:12px;padding:14px 18px;text-align:center}
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100dvh;background:#12161b;z-index:100;border-left:1px solid var(--line);transition:.3s;padding:26px;display:flex;flex-direction:column}
+.drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.close{background:none;border:0;color:#fff;font-size:26px}
+.cart-items{flex:1;overflow:auto}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item small{color:var(--muted);display:block}.qty button{background:var(--panel2);color:#fff;border:1px solid var(--line);width:26px;height:26px;border-radius:50%}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding:18px 0}
+.checkout{width:100%;background:var(--gold);color:#171207;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#fff;color:#111;padding:13px 24px;border-radius:999px;font-weight:800;z-index:120;transition:.3s;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.models{grid-template-columns:repeat(3,1fr)}.services,.reviews{grid-template-columns:repeat(2,1fr)}.menu,.search{display:none}.bundle{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.services,.reviews{grid-template-columns:1fr}.models{grid-template-columns:repeat(2,1fr)}.hero{min-height:560px}.stats{gap:24px}.bundle{padding:28px}}
+</style>
+</head>
+<body>
+<div class="topbar">滿 NT$5,000 免運費｜全台安裝據點配合｜本網站為學校作業展示，非真實銷售</div>
+<header><div class="wrap nav">
+<a class="logo" href="#">APEX <span>LEXUS</span><small>TUNING PARTS</small></a>
+<nav class="menu"><a href="#models">依車型選購</a><a href="#products">熱門商品</a><a href="#bundle">套餐優惠</a><a href="#services">安裝服務</a><a href="#faq">常見問題</a></nav>
+<div class="nav-actions"><input class="search" id="search" type="search" placeholder="搜尋商品…"><button class="cart-btn" onclick="toggleCart(true)">購物車 (<span id="cartCount">0</span>)</button></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-inner">
+<div class="eyebrow">LEXUS PERFORMANCE PARTS</div>
+<h1>讓你的 Lexus<br>不只是<em>豪華</em>，<br>更要熱血。</h1>
+<p>專為 Lexus IS、ES、NX、RX、LC 開發的改裝用品。鍛造鋁圈、碳纖維空力套件、性能煞車與避震系統，專車專用、直上安裝。</p>
+<div class="cta"><a class="btn primary" href="#products">立即選購商品</a><a class="btn ghost" href="#bundle">查看改裝套餐</a></div>
+<div class="stats"><div><b>12,800+</b><span>改裝車主選擇</span></div><div><b>4.9 / 5</b><span>顧客滿意度</span></div><div><b>2 年</b><span>產品保固</span></div><div><b>36</b><span>全台配合安裝店</span></div></div>
+</div></div>
+
+<section id="models"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">SHOP BY MODEL</div><h2>依你的車型選購</h2></div><p>點選車型即可篩選專車專用商品，避免買錯規格。所有商品皆標示適用年份與車型。</p></div>
+<div class="models" id="modelList"></div>
+</div></section>
+
+<section id="products" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">BEST SELLERS</div><h2>熱門改裝商品</h2></div><p id="resultInfo">顯示全部商品</p></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="productGrid"></div>
+</div></section>
+
+<section id="bundle" style="padding-top:10px"><div class="wrap"><div class="bundle">
+<div><div class="eyebrow">LIMITED PACKAGE</div><h2>IS F SPORT 街道性能套餐</h2>
+<p>一次升級外觀與操控：碳纖維前下巴＋尾翼、街道版避震、鈦合金尾飾管。套餐含免費定位檢測與安裝工資折抵，適合日常通勤又想熱血駕馭的車主。</p>
+<div class="cta"><button class="btn primary" onclick="addBundle()">加入購物車</button></div></div>
+<div class="bundle-price"><div class="fit">套餐優惠價（原價 NT$128,600）</div><div class="price">NT$98,800</div><p class="stock">現省 NT$29,800・限量 20 組</p><p class="fit" style="margin-top:10px">可分 12 期 0 利率，每月約 NT$8,234</p></div>
+</div></div></section>
+
+<section id="services" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">SERVICES</div><h2>不只賣零件，更懂安裝</h2></div></div>
+<div class="services">
+<div class="service"><div class="icon">🔧</div><h3>專業安裝</h3><p>全台 36 家配合店家，技師皆具 Lexus 車系施工經驗，安裝後提供扭力與定位檢測。</p></div>
+<div class="service"><div class="icon">🚚</div><h3>快速出貨</h3><p>現貨商品下午 3 點前下單當日出貨，滿 NT$5,000 免運費，大型空力套件專車配送。</p></div>
+<div class="service"><div class="icon">🛡️</div><h3>兩年保固</h3><p>避震、煞車與排氣系統享 2 年保固，碳纖維產品享 1 年表面塗層保固。</p></div>
+<div class="service"><div class="icon">↩️</div><h3>30 天退換</h3><p>未安裝商品 30 天內可退換，專人協助確認車型規格，降低買錯風險。</p></div>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">REVIEWS</div><h2>車主真實評價</h2></div></div>
+<div class="reviews">
+<div class="review"><div class="stars">★★★★★</div><p>「鍛造鋁圈換上去之後方向盤明顯變輕，過彎支撐也好很多，古銅色配白色車身超好看。」</p><b>陳先生</b><br><small>Lexus IS 300h F SPORT・台北</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>「原本擔心改避震會太硬，街道版設定剛剛好，家人乘坐也沒抱怨，車高降下來比例差很多。」</p><b>林小姐</b><br><small>Lexus NX 350・台中</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>「碳纖維尾翼密合度很好，客服還先確認我的年份才出貨，安裝店也很專業。」</p><b>王先生</b><br><small>Lexus ES 300h・高雄</small></div>
+</div></div></section>
+
+<section id="faq" class="faq" style="padding-top:10px"><div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">FAQ</div><h2>常見問題</h2></div></div>
+<details><summary>改裝會影響原廠保固嗎？</summary><p>外觀與底盤改裝通常不影響整車保固，但與改裝部位直接相關的零件，原廠可能不予保固。建議安裝前先向服務廠確認，我們的商品皆採不破壞車體的直上設計。</p></details>
+<details><summary>商品可以協助安裝嗎？</summary><p>可以。下單時選擇配合安裝店，商品會直接寄送至店家，安裝工資依項目另計，套餐商品另有工資折抵優惠。</p></details>
+<details><summary>不確定我的車能不能裝怎麼辦？</summary><p>每件商品都標示適用車型與年份。若仍不確定，可透過頁尾聯絡方式提供車型與年份，專人會協助確認規格後再出貨。</p></details>
+<details><summary>付款方式有哪些？</summary><p>支援信用卡、LINE Pay、銀行轉帳與分期付款，滿 NT$30,000 可享 12 期 0 利率（展示說明）。</p></details>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap"><div class="newsletter">
+<div class="eyebrow">NEWSLETTER</div><h2>加入車主俱樂部</h2>
+<p style="color:var(--muted);margin-top:10px">訂閱電子報，搶先收到新品上市、限量套餐與車聚活動資訊，首購再折 NT$500。</p>
+<form onsubmit="subscribe(event)"><input type="email" required placeholder="輸入你的 Email"><button class="btn primary" type="submit">免費訂閱</button></form>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="logo" href="#">APEX <span>LEXUS</span><small>TUNING PARTS</small></a><p style="margin-top:16px">專注 Lexus 車系改裝十年的台灣品牌，從外觀空力、底盤操控到動力周邊，提供專車專用的升級方案。</p></div>
+<div><h4>商品分類</h4><ul><li>鍛造鋁圈</li><li>碳纖維空力套件</li><li>煞車系統</li><li>避震系統</li><li>排氣與進氣</li></ul></div>
+<div><h4>顧客服務</h4><ul><li>配送與安裝</li><li>退換貨政策</li><li>保固說明</li><li>分期付款</li><li>常見問題</li></ul></div>
+<div><h4>聯絡我們</h4><ul><li>客服專線：0800-888-168</li><li>Email：service@apex-lexus.example</li><li>營業時間：週一至週六 10:00–20:00</li><li>門市：台北市內湖區展示中心</li></ul></div>
+</div>
+<div class="disclaimer">⚠️ 本網站為學校作業展示用途，所有商品、價格、評價與聯絡資訊皆為虛構示意，並非真實銷售網站，與 Lexus 原廠無關。</div>
+<p style="text-align:center;margin-top:22px">© 2026 APEX LEXUS TUNING（學校作業展示）</p>
+</div></footer>
+
+<aside class="drawer" id="drawer" aria-label="購物車">
+<div class="drawer-head"><h2 style="font-size:24px">購物車</h2><button class="close" onclick="toggleCart(false)">×</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="total"><span>總計</span><span id="cartTotal">NT$0</span></div>
+<button class="checkout" onclick="checkout()">前往結帳</button>
+<p class="fit" style="text-align:center;margin-top:12px">展示網站，結帳功能不會真的扣款</p>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:"APEX Forged F-01 鍛造鋁圈 19 吋（古銅）",cat:"鋁圈輪胎",models:["IS","ES","LC"],fit:"適用 IS / ES / LC・5x114.3",price:68800,old:82000,rating:4.9,reviews:214,badge:"熱銷第一",img:"https://www.vtforged.com/uploads/1/4/2/9/142950985/vt-forged-rim-shot-3.jpg"},
+{id:2,name:"碳纖維鴨尾尾翼 Dry Carbon",cat:"空力套件",models:["IS","ES"],fit:"適用 IS / ES 2019–2026",price:16800,old:21000,rating:4.8,reviews:167,badge:"-20%",img:"https://ae04.alicdn.com/kf/S5c72941bdf96415384f0fb116440bc24Q.jpg"},
+{id:3,name:"APEX Big Brake 六活塞煞車套件 380mm",cat:"煞車系統",models:["IS","NX","RX","LC"],fit:"適用 IS / NX / RX / LC",price:92800,old:108000,rating:5.0,reviews:98,badge:"賽道推薦",gold:true,img:"https://ae-pic-a1.aliexpress-media.com/kf/S52a156562df84958b3061f5b1715b271x.jpg"},
+{id:4,name:"鈦合金燒藍尾飾管（雙出）",cat:"排氣系統",models:["IS","ES","NX","UX"],fit:"適用 IS / ES / NX / UX",price:9800,old:12800,rating:4.7,reviews:302,badge:"-23%",img:"https://cdn.shopify.com/s/files/1/1429/9246/products/Titanium-Blue-Tips_6d297c2d-58d4-4734-9c65-bc64a9f73756_x700.jpg?v=1525406007"},
+{id:5,name:"街道版高低軟硬可調避震器",cat:"避震系統",models:["IS","ES","NX","RX","UX"],fit:"適用 IS / ES / NX / RX / UX",price:42800,old:49800,rating:4.9,reviews:186,badge:"店長推薦",gold:true,img:"https://vfindr.co.uk/images/blog/coilover-suspension.jpg"},
+{id:6,name:"碳纖維賽車桶椅（單張）",cat:"內裝升級",models:["IS","LC","UX"],fit:"適用 IS / LC / UX・含專用腳架",price:35800,old:42000,rating:4.8,reviews:74,badge:"限量",img:"https://image.carnews.com/2018/08/1143/xiQV8W33wACS.jpg"},
+{id:7,name:"高流量冷進氣系統 Carbon Intake",cat:"動力升級",models:["IS","NX","RX"],fit:"適用 IS 300 / NX 350 / RX 350",price:24800,old:29000,rating:4.8,reviews:129,badge:"新品",gold:true,img:"https://reviewstreets.com/wp-content/uploads/2026/07/how-to-choose-cold-air-intakes-for-air-intake-systems-compatibility-checks.jpg"},
+{id:8,name:"碳纖維前下巴擾流板",cat:"空力套件",models:["IS","ES","LC"],fit:"適用 IS / ES / LC F SPORT",price:19800,old:24500,rating:4.9,reviews:143,badge:"-19%",img:"https://sc04.alicdn.com/kf/H7d8bb99a52de4d1dbeada8a827d50093X/200251443/H7d8bb99a52de4d1dbeada8a827d50093X.jpg"}
+];
+const MODELS=[["IS","運動房車"],["ES","豪華房車"],["NX","中型休旅"],["RX","豪華休旅"],["LC","旗艦跑車"],["UX","跨界休旅"]];
+let activeCat="全部",activeModel="全部",keyword="",cart={};
+const money=n=>"NT$"+n.toLocaleString("zh-TW");
+const cats=["全部",...new Set(PRODUCTS.map(p=>p.cat))];
+document.getElementById("filters").innerHTML=cats.map(c=>`<button class="chip ${c==="全部"?"active":""}" onclick="setCat('${c}',this)">${c}</button>`).join("");
+document.getElementById("modelList").innerHTML=MODELS.map(([m,d])=>`<button class="model" onclick="setModel('${m}',this)"><b>${m}</b><span>${d}</span></button>`).join("");
+function setCat(c,el){activeCat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
+function setModel(m,el){const was=el.classList.contains("active");document.querySelectorAll(".model").forEach(x=>x.classList.remove("active"));activeModel=was?"全部":m;if(!was)el.classList.add("active");render();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+document.getElementById("search").addEventListener("input",e=>{keyword=e.target.value.trim();render()});
+function render(){
+ const list=PRODUCTS.filter(p=>(activeCat==="全部"||p.cat===activeCat)&&(activeModel==="全部"||p.models.includes(activeModel))&&(!keyword||p.name.includes(keyword)||p.cat.includes(keyword)));
+ document.getElementById("resultInfo").textContent=`${activeModel==="全部"?"全部車型":"Lexus "+activeModel}・${activeCat}・共 ${list.length} 件商品`;
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="card"><div class="img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="badge ${p.gold?"gold":""}">${p.badge}</span></div>
+ <div class="card-body"><div class="cat">${p.cat}</div><h3>${p.name}</h3><div class="fit">${p.fit}</div>
+ <div class="stars">★★★★★ ${p.rating} <span>(${p.reviews} 則評價)</span></div>
+ <div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div>
+ <div class="stock">● 現貨供應・24 小時內出貨</div>
+ <button class="add" onclick="addToCart(${p.id})">加入購物車</button></div></article>`).join("")
+ :`<div class="empty" style="grid-column:1/-1">找不到符合條件的商品，請調整篩選或搜尋關鍵字。</div>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast("已加入購物車 ✓")}
+function addBundle(){cart[99]=(cart[99]||0)+1;updateCart();toggleCart(true)}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}
+function itemInfo(id){return id==99?{name:"IS F SPORT 街道性能套餐",price:98800}:PRODUCTS.find(p=>p.id==id)}
+function updateCart(){
+ const ids=Object.keys(cart);const count=ids.reduce((s,id)=>s+cart[id],0);
+ const total=ids.reduce((s,id)=>s+itemInfo(id).price*cart[id],0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=ids.length?ids.map(id=>{const p=itemInfo(id);return `<div class="cart-item"><div><b>${p.name}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${cart[id]} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):`<div class="empty">購物車是空的<br>去挑一件喜歡的改裝品吧</div>`;
+}
+function toggleCart(open){document.getElementById("drawer").classList.toggle("open",open)}
+function checkout(){if(!Object.keys(cart).length)return toast("購物車是空的");toast("學校作業展示：不會真的結帳或扣款 🎓")}
+function subscribe(e){e.preventDefault();toast("訂閱成功（展示）✓");e.target.reset()}
+let toastTimer;function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+render();updateCart();
+</script>
+</body>
+</html>
